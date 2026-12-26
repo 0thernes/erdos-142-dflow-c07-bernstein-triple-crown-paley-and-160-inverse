@@ -46,7 +46,7 @@ def audit_self_ast_zero_float() -> None:
 def audit_lean_source_hygiene() -> None:
     """Scan every Lean file recursively for forbidden escape hatches."""
     lean_files = sorted(ROOT.glob("*.lean")) + sorted(ROOT.joinpath("Wave9Crown").rglob("*.lean"))
-    assert len(lean_files) == 134, f"Expected 134 Lean files, found {len(lean_files)}"
+    assert len(lean_files) == 138, f"Expected 138 Lean files, found {len(lean_files)}"
     banned_patterns = [
         (r"\bsorry\b", "sorry"),
         (r"\badmit\b", "admit"),
@@ -220,10 +220,9 @@ def verify_pillar5_paley_733_to_881_and_crt() -> None:
         797: 9, 809: 11, 821: 12, 829: 11,
         853: 13, 857: 13, 877: 13, 881: 11,
     }
-    combined = ROOT.joinpath("Wave9Crown", "P05_853.lean").read_text(encoding="utf-8") + "\n"
+    combined = ""
     for p in expected:
-        if p != 853:
-            combined += ROOT.joinpath("Wave9Crown", "PaleyChunks", f"P{p}_H.lean").read_text(encoding="utf-8") + "\n"
+        combined += ROOT.joinpath("Wave9Crown", "PaleyChunks", f"P{p}_H.lean").read_text(encoding="utf-8") + "\n"
     for p, sz in expected.items():
         assert p % 4 == 1
         assert all(p % d != 0 for d in range(2, p) if d * d <= p)

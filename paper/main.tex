@@ -336,8 +336,8 @@ The following four statements hold unconditionally:
 \section{Lean 4.36.0 Verification Architecture and Reproducibility}
 
 The repository compiles cleanly under pinned \code{leanprover/lean4:v4.36.0} with \textbf{zero Mathlib},
-\code{autoImplicit = false}, and \code{warningAsError = true}, across 134 Lean files (26 pillar, prime,
-and batch modules, 104 stateless verification chunks under \code{Wave9Crown/PaleyChunks/}, and the four
+\code{autoImplicit = false}, and \code{warningAsError = true}, across 138 Lean files (26 pillar, prime,
+and batch modules, 108 stateless verification chunks under \code{Wave9Crown/PaleyChunks/}, and the four
 top-level files \code{Wave9Crown.lean}, \code{Challenge.lean}, \code{Solution.lean}, and \code{VerifyAxioms.lean}). All 79 audited declarations (12 Palomar \code{Solution} crowns, 53 headline theorems across Pillars 1--6, and
 14 non-vacuity and adversarial controls; 10 zero-axiom and 37 strictly choice-free) pass \code{\#print axioms} strictly within
 \code{[propext, Classical.choice, Quot.sound]} with zero \code{sorryAx}, zero \code{Lean.ofReduceBool},

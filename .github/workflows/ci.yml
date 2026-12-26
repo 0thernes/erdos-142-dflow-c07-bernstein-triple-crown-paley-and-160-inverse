@@ -88,8 +88,16 @@ jobs:
       - name: Restore core .lake/build
         run: tar -xzf ci_core/core-pillars.tar.gz
 
-      - name: Build Wave9Crown.P05_${{ matrix.prime }}
-        run: lake build "Wave9Crown.P05_${{ matrix.prime }}"
+      - name: Build Wave9Crown.P05_${{ matrix.prime }} (1 chunk at a time for low peak RAM)
+        run: |
+          P="${{ matrix.prime }}"
+          lake build "Wave9Crown.PaleyChunks.P${P}_H"
+          for f in $(ls Wave9Crown/PaleyChunks/P${P}_C*.lean | sort -V); do
+            mod=$(basename "$f" .lean)
+            echo "[build] Wave9Crown.PaleyChunks.${mod}"
+            lake build "Wave9Crown.PaleyChunks.${mod}"
+          done
+          lake build "Wave9Crown.P05_${P}"
 
       - name: Fresh independent kernel check (leanchecker --fresh)
         run: lake env leanchecker --fresh "Wave9Crown.P05_${{ matrix.prime }}"

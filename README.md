@@ -43,7 +43,7 @@
 
 ## Verification & Reproducibility
 
-- **Toolchain:** Pinned `leanprover/lean4:v4.36.0` (**zero Mathlib**, `autoImplicit = false`, `warningAsError = true`), `134` Lean files (`0` `sorry`, `0` `admit`, `0` `native_decide`, `0` custom axioms).
+- **Toolchain:** Pinned `leanprover/lean4:v4.36.0` (**zero Mathlib**, `autoImplicit = false`, `warningAsError = true`), `138` Lean files (`0` `sorry`, `0` `admit`, `0` `native_decide`, `0` custom axioms).
 - **Independent Audits:**
   - `lake build Wave9Crown Challenge Solution VerifyAxioms`
   - `lake env leanchecker --fresh Wave9Crown.NonVacuityAndControls`, `lake env leanchecker --fresh Wave9Crown.P05_PaleyChunk`, per-prime `lake env leanchecker --fresh Wave9Crown.P05_<p>` across all 13 primes in 15-job parallel Ubuntu CI, plus `lake env leanchecker` on assembled `Wave9Crown`, `Challenge`, `Solution`, and `VerifyAxioms`.
