@@ -1,0 +1,169 @@
+# SPDX-License-Identifier: Apache-2.0
+# Copyright (c) 2026 Alexander Stephen Donahue
+name: Wave-9 Crown Lean 4.36.0 & Independent Oracle CI
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  core-pillars:
+    name: Core Pillars (P01-P06, Controls, Oracle & Checksums)
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Verify SHA-256 manifest
+        run: sha256sum -c CHECKSUMS.sha256
+
+      - name: Install elan and pinned Lean 4.36.0 toolchain
+        run: |
+          curl https://elan.lean-lang.org/elan-init.sh -sSf | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+          "$HOME/.elan/bin/elan" show
+
+      - name: Build core pillars and Paley engine
+        run: |
+          lake build \
+            Wave9Crown.Core \
+            Wave9Crown.P01_AllKDFlowAndAlterationGate \
+            Wave9Crown.P02_C07BernsteinChordAndMemoryEngine \
+            Wave9Crown.P03_FourCArchitectureBarriersAndRankinBudgets \
+            Wave9Crown.P04_TripleCrown4aWeightVarianceAndAGn3Caps \
+            Wave9Crown.P05_PaleyCore \
+            Wave9Crown.P05_PaleyChunk \
+            Wave9Crown.P05dFourBSquarefreeCRTAndQ215 \
+            Wave9Crown.P06_Erdos160ChromaticInverseAndGreedyPeeling \
+            Wave9Crown.NonVacuityAndControls
+
+      - name: Fresh independent kernel check on core pillars (leanchecker --fresh)
+        run: |
+          lake env leanchecker --fresh Wave9Crown.NonVacuityAndControls
+          lake env leanchecker --fresh Wave9Crown.P05_PaleyChunk
+
+      - name: Run AST zero-float independent Python oracle & negative kernel tamper test
+        run: python3 scripts/verify_wave9_crown.py
+
+      - name: Pack core build artifacts
+        run: tar -czf core-pillars.tar.gz .lake/build
+
+      - name: Upload core build artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: build-core-pillars
+          path: core-pillars.tar.gz
+          retention-days: 1
+
+  paley-prime:
+    name: Paley p=${{ matrix.prime }} (build + leanchecker --fresh)
+    runs-on: ubuntu-latest
+    needs: [core-pillars]
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        prime: [733, 757, 761, 769, 773, 797, 809, 821, 829, 853, 857, 877, 881]
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install elan and pinned Lean 4.36.0 toolchain
+        run: |
+          curl https://elan.lean-lang.org/elan-init.sh -sSf | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+
+      - name: Download and restore core build artifacts
+        uses: actions/download-artifact@v4
+        with:
+          name: build-core-pillars
+          path: ci_core
+
+      - name: Restore core .lake/build
+        run: tar -xzf ci_core/core-pillars.tar.gz
+
+      - name: Build Wave9Crown.P05_${{ matrix.prime }}
+        run: lake build "Wave9Crown.P05_${{ matrix.prime }}"
+
+      - name: Fresh independent kernel check (leanchecker --fresh)
+        run: lake env leanchecker --fresh "Wave9Crown.P05_${{ matrix.prime }}"
+
+      - name: Pack prime artifacts
+        run: |
+          shopt -s nullglob
+          files=(
+            .lake/build/lib/lean/Wave9Crown/P05_${{ matrix.prime }}.*
+            .lake/build/ir/Wave9Crown/P05_${{ matrix.prime }}.*
+            .lake/build/lib/lean/Wave9Crown/PaleyChunks/P${{ matrix.prime }}_*
+            .lake/build/ir/Wave9Crown/PaleyChunks/P${{ matrix.prime }}_*
+          )
+          tar -czf "paley-${{ matrix.prime }}.tar.gz" "${files[@]}"
+
+      - name: Upload prime artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: build-paley-${{ matrix.prime }}
+          path: paley-${{ matrix.prime }}.tar.gz
+          retention-days: 1
+
+  final-assembly:
+    name: Final Assembly, Solution, VerifyAxioms (79/79) & README Parity
+    runs-on: ubuntu-latest
+    needs: [core-pillars, paley-prime]
+    timeout-minutes: 20
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install elan and pinned Lean 4.36.0 toolchain
+        run: |
+          curl https://elan.lean-lang.org/elan-init.sh -sSf | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+
+      - name: Download all compiled artifacts
+        uses: actions/download-artifact@v4
+        with:
+          path: ci_artifacts
+
+      - name: Restore full .lake/build tree
+        run: |
+          tar -xzf ci_artifacts/build-core-pillars/core-pillars.tar.gz
+          for f in ci_artifacts/build-paley-*/*.tar.gz; do
+            tar -xzf "$f"
+          done
+          ls -la .lake/build/lib/lean/Wave9Crown/P05_*.olean
+
+      - name: Build Wave9Crown, Challenge, Solution, and VerifyAxioms
+        run: lake build Wave9Crown Challenge Solution VerifyAxioms
+
+      - name: Independent leanchecker replay of batch assemblies, Challenge, Solution, and VerifyAxioms
+        run: |
+          for mod in \
+            Wave9Crown.P05aPaley733to773 \
+            Wave9Crown.P05bPaley797to829 \
+            Wave9Crown.P05cPaley853to881 \
+            Challenge \
+            Solution \
+            VerifyAxioms; do
+            echo "[leanchecker] $mod"
+            lake env leanchecker "$mod"
+          done
+
+      - name: Audit #print axioms parity with committed artifact and README.md
+        run: |
+          lake env lean VerifyAxioms.lean > /tmp/verify_axioms_live.txt
+          python3 -c "
+          import pathlib, sys
+          live = pathlib.Path('/tmp/verify_axioms_live.txt').read_text(encoding='utf-8').replace('\r\n','\n').strip()
+          comm = pathlib.Path('audit_artifacts/verify_axioms_output.txt').read_text(encoding='utf-8').replace('\r\n','\n').strip()
+          if live != comm:
+              sys.exit('ERROR: Live VerifyAxioms.lean output differs from committed audit_artifacts/verify_axioms_output.txt')
+          print('Live VerifyAxioms.lean matches committed audit_artifacts/verify_axioms_output.txt byte-for-byte.')
+          "
+          python3 scripts/check_readme_axioms.py

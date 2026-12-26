@@ -1,0 +1,15 @@
+cff-version: 1.2.0
+title: "Wave-9 Sovereign Frontiers for Erdos Problem #142 in Zero-Mathlib Lean 4.36.0: All-k D-Flow & Alteration Gates, C07 Rational Bernstein-Chord-Memory Engine, 4c Architecture & Rankin Barriers, 4a Weight-Variance & AG(1..6,3) Caps, 13 New Pure-Kernel Paley-Sarkozy Primes (p<=881), and Erdos #160 Chromatic Inverse & Greedy Cyclic-Translate Peeling"
+message: "If you cite this formalization or monograph, please use this metadata."
+type: software
+authors:
+  - family-names: Donahue
+    given-names: Alexander Stephen
+    orcid: "https://orcid.org/0009-0006-8168-9648"
+    affiliation: "Independent Researcher, Spokane, WA, USA"
+    email: "0_0@0thernes.art"
+repository-code: "https://github.com/0thernes/erdos-142-dflow-c07-bernstein-triple-crown-paley-and-160-inverse"
+url: "https://0thernes.art"
+license: Apache-2.0
+version: "1.0.0"
+date-released: "2026-12-26"

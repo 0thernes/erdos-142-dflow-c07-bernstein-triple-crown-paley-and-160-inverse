@@ -1,0 +1,354 @@
+\documentclass[11pt,reqno]{amsart}
+
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amsthm,amssymb}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{placeins}
+\usepackage[margin=1in]{geometry}
+\usepackage[obeyspaces,spaces,hyphens]{url}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\emergencystretch=2.5em
+\raggedbottom
+\renewcommand{\_}{\textunderscore\allowbreak}
+
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\code}[1]{\texttt{\footnotesize #1}}
+\newcommand{\NN}{\mathbb{N}}
+\newcommand{\ZZ}{\mathbb{Z}}
+\newcommand{\QQ}{\mathbb{Q}}
+\newcommand{\FF}{\mathbb{F}}
+
+\title[Wave-9 Sovereign Frontiers for Erd\H{o}s \#142 in Zero-Mathlib Lean 4.36.0]{%
+Wave-9 Sovereign Frontiers for Erd\H{o}s Problem \#142 in Zero-Mathlib Lean 4.36.0:\\
+All-$k$ $D$-Flow \& Alteration Gates, \texttt{C07} Rational Bernstein--Chord--Memory Engine,\\
+$4c$ Architecture \& Rankin Barriers, $4a$ Weight-Variance \& $\mathrm{AG}(1\dots 6,3)$ Caps,\\
+13 New Pure-Kernel Paley--S\'ark\"ozy Primes ($p \le 881$), and Erd\H{o}s \#160 Chromatic Inverse}
+
+\author{Alexander Stephen Donahue}
+\address{Independent Researcher, Spokane, Washington, USA}
+\email{0\_0@0thernes.art}
+\thanks{ORCID: \href{https://orcid.org/0009-0006-8168-9648}{0009-0006-8168-9648}.
+Research preprint (not peer reviewed). AI-assisted formalization and mathematical exposition
+conducted under full human direction, review, and machine-checked verification.
+Repository: \url{https://github.com/0thernes/erdos-142-dflow-c07-bernstein-triple-crown-paley-and-160-inverse}.}
+
+\subjclass[2020]{Primary 11B25, 11B30; Secondary 05B25, 05C15, 05C69, 68V20}
+\keywords{Erd\H{o}s Problem \#142, Erd\H{o}s Problem \#160, Behrend constructions, $D$-flow, Bernstein polynomials, cap sets, Paley graphs, Furstenberg--S\'ark\"ozy theorem, Lean 4 formal verification}
+
+\begin{document}
+
+\begin{abstract}
+We present a self-contained, \textbf{zero-Mathlib} Lean \code{4.36.0} formalization (\code{autoImplicit = false},
+\code{warningAsError = true}, zero \code{sorry}, zero \code{admit}, zero \code{native\_decide}, zero custom axioms,
+independently re-checked by \code{lake env leanchecker --fresh} and an AST-audited zero-float Python oracle with
+live kernel tamper rejection) discharging six zero-overlap proof pillars for the December 2026 Erd\H{o}s \#142
+and Tao $4a/4b/4c$ Triple Crown program:
+(1) universal all-$k$ ($k \ge 3$) periodic $D$-flow sandwiches, rational dyadic harmonic envelopes, $\FF_p^m$
+orbit-direction sparsity gates, and a pure-$\NN$ proof of the sharp two-regime all-$k$ hypergraph alteration
+threshold $(k-1)^{k-1} M^k \le k^k T r_{\max}^{k-1}$ ($M \le kT$) and $M - T \le r_{\max}$ ($kT \le M$);
+(2) an all-degree rational Bernstein calculus over $\QQ$, exact all-$n \ge 1$ \code{C07-E} parabola chord
+trapezoid identity $c w^3 (n^2 - 1)/(6 n^2)$ with midpoint defect $c w^2/(4 n^2)$, \code{C07-M} 3-quadrant
+reserve conservation, and a non-vacuous \code{REDUCTION\_ONLY} 6-premise \code{C07} composition theorem;
+(3) sharp $4c$ tube-volume sub-2 thresholds ($2\lambda^2 > 1$), pure-$\NN$ weighted AM-GM and all-$k$ Rankin
+level conservation, a scoped $\FF_2^{2r} \to \FF_2^r$ half-rank fiber-capacity wall, and base-$B \ge 3$ carry
+separation;
+(4) universal Lagrange weight-variance strict amplification, pure-kernel (\code{decide +kernel}) verification of
+all six solved world-record affine cap sets in $\mathrm{AG}(1\dots 6, 3)$ (sizes $2, 4, 9, 20, 45, 112$), exact
+$3^8 = 2187 + 4374$, and $10^{12}$ Triple Crown certification;
+(5) 13 newly closed consecutive pure-kernel Paley--S\'ark\"ozy primes ($733 \le p \le 881$),
+extending unbroken coverage from 61 primes ($p \le 709$) to \textbf{74 primes ($p \le 881$)} and certifying
+the first three pure-kernel values reaching $13$ ($p = 853, 857, 877$), plus a universal coprime CRT product
+theorem; and
+(6) Erd\H{o}s \#160 prefix ($\chi_3(\lfloor(2N+1)/3\rfloor) \le h(N)$) and same-scale ($\chi_3(N) \le 2 h(N)$)
+bridges, universal all-$k$ Lov\'asz--Stein greedy cyclic-translate coloring, exact \code{AABB/ABAB/ABBA}
+equivalence, and strict separations at $N = 4$ and $N = 13$.
+\textbf{Epistemic honesty:} Not peer reviewed; Erd\H{o}s \#142 (\$10{,}000), Erd\H{o}s \#3, exact constants
+$C_{4a}, C_{4b}, C_{4c}$, and $h(N)$ asymptotics remain \textbf{OPEN WORLDWIDE}.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction and Honest Epistemic Scope}
+
+Following the December 2026 Triple Crown merges on Terence Tao's optimization-problems
+leaderboard~\cite{TaoOptProblems2026}---specifically $4a$ (\code{Don2026-4a-var}, exceeding $2.230432363468^*$),
+$4b$ (\code{Don2026-4b-allN}, at least $0.758076596813^*$), and $4c$ (\code{Don2026-4c4}, below $2.505331884734^*$)---and
+our earlier Wave-1 through Wave-8 zero-Mathlib Lean 4 formalizations~\cite{Donahue0TH094,Donahue0TH107},
+strategic program analysis identified six remaining high-leverage mathematical infrastructure gaps where
+existing proofs were either paper-only, restricted to $k = 3$, floating-point dependent, or terminated
+at lower finite horizons.
+
+This monograph delivers machine-checked, zero-Mathlib Lean \code{4.36.0} proofs discharging all six gaps
+with zero overlap against prior repositories. Table~\ref{tab:scope} states the exact epistemic classification
+of every contribution.
+
+\begin{table}[htbp]
+\centering
+\caption{Honest Epistemic Classification of Wave-9 Sovereign Deliverables.}
+\label{tab:scope}
+\footnotesize
+\begin{tabular}{@{}lll@{}}
+\toprule
+Pillar / Module & Scope Class & What Is \emph{Not} Claimed \\
+\midrule
+Pillar 1 (\code{P01\_AllKDFlow...}) & Unconditional all-$k$ ($k \ge 3$) & Does not prove Erd\H{o}s \#3 or \#142 \\
+Pillar 2 (\code{P02\_C07Bernstein...}) & Exact engine + \code{REDUCTION\_ONLY} & Does not close \code{C07} unconditionally \\
+Pillar 3 (\code{P03\_FourCArch...}) & Unconditional + scoped $\FF_2^{2r}$ wall & Does not rule out non-half-rank $4c$ \\
+Pillar 4 (\code{P04\_TripleCrown4a...}) & Unconditional + finite $\mathrm{AG}(1\dots 6,3)$ & Does not determine exact $C_{4a}$ \\
+Pillar 5 (\code{P05a..d}) & Exact finite ($p \le 881$) + CRT & Does not determine exact $C_{4b}$ \\
+Pillar 6 (\code{P06\_Erdos160...}) & Unconditional all-$k$ / all-$N$ & Does not close $h(N)$ asymptotics \\
+\bottomrule
+\end{tabular}
+\end{table}
+\FloatBarrier
+
+\section{Pillar 1: Universal All-\texorpdfstring{$k$}{k} \texorpdfstring{$D$}{D}-Flow, Orbit Gate, and Sharp Alteration}
+
+Let $k \ge 3$. A predicate $B : \NN \to \mathrm{Bool}$ is \emph{$M$-periodic $D$-flow-free}
+(\code{IsPeriodicDFlowFree k D M B}) if $B(x + M) = B(x)$ for all $x \in \NN$ and every $k$-term
+arithmetic progression $a, a+d, \dots, a+(k-1)d$ with $1 \le d \le D$ has at least one term where $B$ is \code{false}.
+
+\begin{theorem}[All-$k$ Periodic $D$-Flow Sandwich; \code{P01}]
+\label{thm:p1-dflow}
+For all $k \ge 3$, $N, M \ge 1$, and $D \ge \lfloor (N-1)/(k-1) \rfloor$:
+\begin{enumerate}
+  \item (\code{dflow\_all\_k\_lower\_periodic}) If $B$ is $M$-periodic $D$-flow-free, then there exists a cyclic
+  shift $s < M$ such that $x \mapsto B(x + s)$ is $k$-AP-free on $[0, N)$ and satisfies
+  $N \cdot |B \cap [0, M)| \le M \cdot |B_s \cap [0, N)|$ (exact averaging, zero remainder loss).
+  \item (\code{dflow\_all\_k\_padded\_period\_embedding}) Conversely, any $k$-AP-free $A \subseteq [0, N)$ embeds
+  into a $P$-periodic $D$-flow-free set of period $P = N + (k-1)D$ with $|B \cap [0, P)| = |A|$.
+  \item (\code{dflow\_all\_k\_dyadic\_reciprocal\_envelope}) Over exact rationals \code{QRat}, for every $J \in \NN$
+  and envelope $|A \cap [2^j, 2^{j+1})| \le r(j)$ ($j < J$),
+  \[
+    \sum_{j=0}^{J-1} \frac{|A \cap [2^j, 2^{j+1})|}{2^{j+1}}
+    \;\le\; \sum_{j=0}^{J-1} \sum_{a \in A \cap [2^j, 2^{j+1})} \frac{1}{a}
+    \;\le\; \sum_{j=0}^{J-1} \frac{r(j)}{2^j}.
+  \]
+\end{enumerate}
+\end{theorem}
+
+\begin{theorem}[Orbit-Direction Gate and Sharp Alteration; \code{P01}]
+\label{thm:p1-alteration}
+The following two unconditional bounds hold:
+\begin{enumerate}
+  \item (\code{fp\_pow\_orbit\_direction\_gate}) For any $p \ge 2$, $m \ge 1$, $D \ge 1$ with each $1 \le d \le D$
+  invertible mod $p$, and forbidden direction set $E \subseteq \FF_p^m \setminus \{0\}$ satisfying
+  $D |E| < p^m - 1$, there exists $v \in \FF_p^m \setminus \{0\}$ such that $d \cdot v \notin E$ for all $1 \le d \le D$.
+  \item (\code{all\_k\_hypergraph\_alteration\_dichotomy}) For every $k \ge 3$, $M \ge k$, and $k$-uniform hypergraph
+  $H$ on $[0, M)$ with $T = |H| \ge 1$:
+  \begin{itemize}
+    \item If $M \le k T$ (non-saturated regime), there exists an $H$-free subset $I \subseteq [0, M)$ satisfying
+    \[
+      (k-1)^{k-1} M^k \;\le\; k^k \, T \, |I|^{k-1},
+    \]
+    specializing to $4 M^3 \le 27 T |I|^2$ ($k = 3$, exact constant $2/(3\sqrt{3})$) and
+    $27 M^4 \le 256 T |I|^3$ ($k = 4$).
+    \item If $k T \le M$ (saturated regime), there exists an $H$-free $I \subseteq [0, M)$ with $|I| \ge M - T$.
+  \end{itemize}
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}[Proof outline]
+For every rational sampling ratio $q/Q \in (0, 1]$, we average the greedy-deletion size over all $Q^M$ functions
+$t : [0, M) \to [0, Q)$ (\code{allTuples\_hits\_exact}, \code{discrete\_alteration\_exists\_subset}), obtaining
+$M q Q^{k-1} \le Q^k r_{\max} + T q^k$ for the maximal $H$-free size $r_{\max}$. In the non-saturated regime
+$M \le k T$, assuming $(k-1)^{k-1} M^k \ge k^k T r_{\max}^{k-1} + 1$, choosing $Q = k T n$ with
+$n = 2^{k(k-1)} k^k T r_{\max}^{k-1} + 1$ and the maximal $q \le Q$ with $k T q^{k-1} \le M Q^{k-1}$ yields
+a pure-$\NN$ contradiction via $(q+1)^e \le q^e + 2^e q^{e-1}$ (\code{all\_k\_alteration\_closed\_form\_bound}),
+avoiding real numbers, derivatives, and measure theory completely.
+\end{proof}
+\FloatBarrier
+
+\section{Pillar 2: \texorpdfstring{\code{C07}}{C07} Rational Bernstein Engine, Chord Trapezoid, and 6-Premise Reduction}
+
+To eliminate floating-point drift in continuous-to-discrete \code{C07} verification bridges for Behrend-type
+$4c$ constructions~\cite{Behrend1946,Elkin2011,GreenWolf2010}, we build an all-degree exact rational Bernstein
+calculus over \code{QRat}.
+
+\begin{theorem}[Rational Bernstein Engine and \code{C07-E} Chord Bridge; \code{P02}]
+\label{thm:p2-c07}
+Let $B_{i,d}(t) = \binom{d}{i} t^i (1-t)^{d-i}$ over \code{QRat}.
+\begin{enumerate}
+  \item (\code{bernstein\_partition\_of\_unity}, \code{bernstein\_min\_max\_envelope}) For all $d \in \NN$ and $t \in \QQ$,
+  $\sum_{i=0}^d B_{i,d}(t) = 1$; if $t \in [0, 1]$ and $L \le b_i \le U$ for all $0 \le i \le d$, then
+  $L \le \sum_{i=0}^d b_i B_{i,d}(t) \le U$.
+  \item (\code{bernstein\_monomial\_conversion}, \code{deCasteljau\_step\_raises\_min}) For all integers $0 \le m \le d$,
+  $t^m = \sum_{k=0}^d \frac{\binom{k}{m}}{\binom{d}{m}} B_{k,d}(t)$, and every de Casteljau step at $u \in [0, 1]$
+  preserves lower bounds on control points.
+  \item (\code{c07\_parabola\_trapezoid\_exact}, \code{c07\_parabola\_chord\_pointwise\_and\_midpoint}) For
+  $f(x) = c x(w - x)$ on $[0, w]$ subdivided into $n \ge 1$ panels of width $h = w/n$, the exact piecewise-linear
+  chord trapezoid integral equals
+  \[
+    \frac{w}{n} \sum_{j=0}^{n-1} \frac{f(j w/n) + f((j+1)w/n)}{2}
+    \;=\; \frac{c w^3 (n^2 - 1)}{6 n^2},
+  \]
+  with exact integral defect $\frac{c w^3}{6 n^2}$ and exact pointwise panel defect
+  $0 \le f(x) - L_j(x) = c (x - x_j)(x_{j+1} - x) \le \frac{c w^2}{4 n^2}$ attained at the panel midpoint.
+  \item (\code{c07m\_three\_quadrant\_reserve\_conservation} and
+  \code{c07\_six\_premise\_composition\_reduction})
+  Signed carry states partition disjointly into four sign quadrants with exact conservation; under the
+  3-quadrant condition $M_{--} = 0$ and nonnegative $M_{++}, M_{+-}, M_{-+}$, total reserve is conserved and
+  nonnegative. Moreover, the 6-premise \code{C07Premises} bundle with tight balance implies
+  \code{rowSumRate} $\le$ \code{targetRate} (\code{REDUCTION\_ONLY}), paired with joint-satisfiability and
+  premise-necessity countermodels in \code{NonVacuityAndControls.lean}.
+\end{enumerate}
+\end{theorem}
+\FloatBarrier
+
+\section{Pillar 3: \texorpdfstring{$4c$}{4c} Tube-Volume, All-\texorpdfstring{$k$}{k} Rankin AM-GM, and Scoped Barriers}
+
+\begin{theorem}[Tube-Volume Gap, Weighted AM-GM, and Barriers; \code{P03}]
+\label{thm:p3-4c}
+The following four exact arithmetic and structural results hold:
+\begin{enumerate}
+  \item (\code{four\_c\_vs\_sub2\_exact\_gap}) The $4c$ spherical-tube parameter $\lambda_{4c} = 580518528/10^9$
+  satisfies $2 \lambda_{4c}^2 < 1$ (strictly below the $1/\sqrt{2}$ sub-2 escape threshold, cleared first at
+  $707106782/10^9$), and at $10^{12}$ precision $2 < 2.505331884734 < 2.505332611 < 2.60685$.
+  \item (\code{weighted\_amgm\_nat}, \code{rankin\_all\_k\_digit\_loss\_frontier}) For every finite list of
+  natural-number weight-value pairs $(w_i, x_i)$ with $W = \sum w_i$, $S = \sum w_i x_i$, and $P = \prod x_i^{w_i}$,
+  \[
+    W^W \cdot P \;\le\; S^W,
+  \]
+  proved purely over $\NN$ via elementary Young and step-AM-GM inductions, paired with the exact Rankin~\cite{Rankin1961}
+  dyadic level-sum identity $1 + \sum_{j=0}^{r-1} 2^j = 2^r$.
+  \item (\code{half\_rank\_fiber\_capacity\_wall}) Explicitly scoped to any balanced projection
+  $\mathrm{proj} : \FF_2^{2r} \to \FF_2^r$ ($r \ge 1$), every single-fiber subset $S$ satisfies $|S|^2 \le 2^{2r}$,
+  capping the effective bit-rate parameter at $\lambda = 1/2$ ($2 \cdot 1^2 < 2^2$).
+  \item (\code{equal\_score\_carry\_contamination\_vs\_sparse\_subfiber}) For every base $B \ge 3$, the full
+  equal-score block $[0, B)$ fails 3-AP-freedom, whereas the proper sparse subfiber $\{0, 1\}$ is 3-AP-free
+  of cardinality $2$.
+\end{enumerate}
+\end{theorem}
+\FloatBarrier
+
+\section{Pillar 4: \texorpdfstring{$4a$}{4a} Weight-Variance and \texorpdfstring{$\mathrm{AG}(1\dots 6, 3)$}{AG(1..6, 3)} Caps}
+
+\begin{theorem}[Weight-Variance Lift and $\mathrm{AG}(1\dots 6, 3)$ Caps; \code{P04}]
+\label{thm:p4-4a}
+The following three results hold:
+\begin{enumerate}
+  \item (\code{weight\_variance\_strict\_amplification}, \code{product\_weight\_variance\_amplification})
+  For every alphabet size $m \ge 2$ and every non-constant weight profile $w : \mathrm{Fin}\, m \to \NN$
+  ($w(a) \ne w(b)$), in every product dimension $d \ge 1$,
+  \[
+    \Bigl(\sum_{x} w(x)\Bigr)^{2d} \;<\; \Bigl(m \sum_{x} w(x)^2\Bigr)^d.
+  \]
+  \item (\code{ag\_n\_3\_cap\_witnesses\_1\_to\_6}, \code{ag\_1\_3\_cap\_upper}) Pure Lean kernel reduction
+  (\code{decide +kernel}, zero \code{native\_decide}) certifies explicit affine cap sets in $\mathrm{AG}(n, 3) = \FF_3^n$
+  for all six solved dimensions $n = 1, \dots, 6$ matching the exact world maxima~\cite{Pellegrino1970,Hill1973,EFLS2002,Potechin2008}:
+  \[
+    c(1) = 2,\quad c(2) \ge 4,\quad c(3) \ge 9,\quad c(4) \ge 20,\quad c(5) \ge 45,\quad c(6) \ge 112.
+  \]
+  The $45$-cap in $\mathrm{AG}(5, 3)$ is constructed as a Hoffman $45$-coclique in the ternary Golay coset graph
+  $\mathrm{Cay}(\FF_3^5, \pm K_{11}) \cong \mathrm{srg}(243, 22, 1, 2)$, and lifted with $K_{11}$ to Hill's $56$-cap
+  in $\mathrm{PG}(5, 3)$ and doubled to the exact $112$-cap in $\mathrm{AG}(6, 3)$.
+  \item (\code{t74\_v88\_and\_triple\_crown\_dec26\_exact}) Certifies $3^8 = 6561 = 2187 + 4374$ and the exact
+  $10^{12}$ December 26 merged $\#1^*$ Triple Crown inequalities for $4a$, $4b$, $4c$, and the \code{q215}
+  depth-2 obstruction ($26495054335779 < 26520000000000$).
+\end{enumerate}
+\end{theorem}
+\FloatBarrier
+
+\section{Pillar 5: 13 Pure-Kernel Paley--S\'ark\"ozy Primes (\texorpdfstring{$733 \le p \le 881$}{733 <= p <= 881}) and CRT}
+
+In Furstenberg--S\'ark\"ozy theory~\cite{Furstenberg1977,Sarkozy1978,Ruzsa1984,Krachun2026}, the maximum
+cardinality of a square-difference-free subset of $\ZZ/p\ZZ$ for prime $p \equiv 1 \pmod 4$ equals the
+clique/independence number $\alpha(P_p) = \omega(P_p)$ of the self-complementary Paley graph $P_p$.
+Prior work~\cite{Donahue0TH094} closed the first 61 consecutive $1 \bmod 4$ primes ($p \le 709$) in pure Lean kernel.
+Using the depth-10 bitmask and involutive $\tau(x) = g - x \pmod p$ greedy independent-set peeling verifier
+(\code{P05\_PaleyCore}, \code{P05\_PaleyChunk}), we extend unbroken pure-kernel (\code{decide +kernel},
+zero \code{native\_decide}, standard axioms \code{[propext, Classical.choice, Quot.sound]}) exact coverage by
+\textbf{13 consecutive primes} through $p = 881$ (74 consecutive primes total), summarized in Table~\ref{tab:paley}.
+
+\begin{table}[htbp]
+\centering
+\caption{13 Newly Certified Pure-Kernel Paley--S\'ark\"ozy Exact Closures ($733 \le p \le 881$; primes 62--74).}
+\label{tab:paley}
+\small
+\begin{tabular}{@{}rrrrrl@{}}
+\toprule
+Rank & Prime $p$ & $s$ ($s^2 \equiv -1$) & QNR $g$ & Exact $\alpha(P_p)$ & Lean Theorem (\code{Wave9Crown.P05Paley}) \\
+\midrule
+62 & 733 & 353 & 2 & 11 & \code{exact\_sarkozy\_733} \\
+63 & 757 &  87 & 2 & 11 & \code{exact\_sarkozy\_757} (breaks $p=750$) \\
+64 & 761 &  39 & 3 & 11 & \code{exact\_sarkozy\_761} \\
+65 & 769 &  62 & 7 & 11 & \code{exact\_sarkozy\_769} \\
+66 & 773 & 317 & 2 & 11 & \code{exact\_sarkozy\_773} \\
+67 & 797 & 215 & 2 &  9 & \code{exact\_sarkozy\_797} (phase dip to 9) \\
+68 & 809 & 318 & 3 & 11 & \code{exact\_sarkozy\_809} (breaks $p=800$) \\
+69 & 821 & 295 & 2 & 12 & \code{exact\_sarkozy\_821} (second pure-kernel 12) \\
+70 & 829 & 246 & 2 & 11 & \code{exact\_sarkozy\_829} \\
+71 & 853 & 333 & 2 & 13 & \code{exact\_sarkozy\_853} (first pure-kernel 13; $>850$) \\
+72 & 857 & 207 & 3 & 13 & \code{exact\_sarkozy\_857} \\
+73 & 877 & 151 & 2 & 13 & \code{exact\_sarkozy\_877} \\
+74 & 881 & 387 & 3 & 11 & \code{exact\_sarkozy\_881} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{theorem}[Coprime CRT Square-Difference-Free Product; \code{P05d}]
+\label{thm:p5-crt}
+For any coprime moduli $m_1, m_2 \ge 2$ and square-difference-free indicators $A_1 \subseteq [0, m_1)$,
+$A_2 \subseteq [0, m_2)$, the CRT lift $P(x) = A_1(x \bmod m_1) \wedge A_2(x \bmod m_2)$ on $[0, m_1 m_2)$
+is square-difference-free modulo $m_1 m_2$ with exact cardinality $|P| = |A_1| \cdot |A_2|$
+(\code{crt\_sqDiffFree\_product}).
+\end{theorem}
+\FloatBarrier
+
+\section{Pillar 6: Erd\H{o}s \#160 Chromatic Inverse and All-\texorpdfstring{$k$}{k} Greedy Peeling}
+
+Complementing~\cite{Donahue0TH107} (which formalized $2N \le h(N) r_4(N)$ and $h(12)=3, h(13)=4$), we formalize
+all remaining unformalized elementary bridges linking Erd\H{o}s \#160 to 3-AP-free coloring and prove the
+universal all-$k$ Lov\'asz--Stein greedy cyclic-translate coloring bound.
+
+\begin{theorem}[Erd\H{o}s \#160 Bridges and All-$k$ Greedy Peeling; \code{P06}]
+\label{thm:p6-160}
+The following four statements hold unconditionally:
+\begin{enumerate}
+  \item (\code{erdos160\_sharper\_prefix\_chi3\_le\_h}) Every rainbow-3-color-4-AP $c$-coloring of $[0, N)$
+  restricts to a proper 3-AP-free $c$-coloring of $[0, \lfloor(2N+1)/3\rfloor)$.
+  \item (\code{erdos160\_same\_scale\_chi3\_le\_2h}) Splitting $[0, N)$ at $\lfloor(N+1)/2\rfloor$ yields a
+  proper 3-AP-free $2c$-coloring of $[0, N)$ ($\chi_3(N) \le 2 h(N)$ and $N \le 2 h(N) r_3(N)$ for all $N \ge 1$).
+  \item (\code{chromatic\_all\_k\_pigeonhole\_lower} and
+  \code{chromatic\_all\_k\_greedy\_cyclic\_translate\_upper})
+  For all $k \ge 3$, $N \ge 1$, and any $k$-AP-free subset $A \subseteq [0, N)$, writing $M = (k-1)N + 1$:
+  every $k$-AP-free $c$-coloring satisfies $N \le c \cdot r_k(N)$, and whenever $(M - |A|)^t N < M^t$,
+  greedy cyclic-translate peeling inside $\ZZ/M\ZZ$ produces an explicit $k$-AP-free $t$-coloring of $[0, N)$
+  ($\chi_k(N) \le t$).
+  \item (\code{rainbow4ap\_iff\_no\_mono3\_and\_no\_two\_pair}, \code{chi3\_strict\_separation\_at\_4\_and\_13})
+  A 4-AP avoids 2-colorings iff it avoids monochromatic triples and all three balanced two-pair patterns
+  (\code{AABB}, \code{ABAB}, \code{ABBA}); concretely $\chi_3(4) \le 2 < 3 \le h(4)$ via \code{0011}, and
+  $\chi_3(13) \le 3 < 4 = h(13)$.
+\end{enumerate}
+\end{theorem}
+\FloatBarrier
+
+\section{Lean 4.36.0 Verification Architecture and Reproducibility}
+
+The repository compiles cleanly under pinned \code{leanprover/lean4:v4.36.0} with \textbf{zero Mathlib},
+\code{autoImplicit = false}, and \code{warningAsError = true}, across 134 Lean files (26 pillar, prime,
+and batch modules, 104 stateless verification chunks under \code{Wave9Crown/PaleyChunks/}, and the four
+top-level files \code{Wave9Crown.lean}, \code{Challenge.lean}, \code{Solution.lean}, and \code{VerifyAxioms.lean}). All 79 audited declarations (12 Palomar \code{Solution} crowns, 53 headline theorems across Pillars 1--6, and
+14 non-vacuity and adversarial controls; 10 zero-axiom and 37 strictly choice-free) pass \code{\#print axioms} strictly within
+\code{[propext, Classical.choice, Quot.sound]} with zero \code{sorryAx}, zero \code{Lean.ofReduceBool},
+zero \code{Lean.trustCompiler}, and zero custom axioms, independently re-checked via
+\code{lake env leanchecker --fresh} on every core pillar and every individual Paley prime module
+(\code{P05\_733}--\code{P05\_881}), full \code{leanchecker} assembly checks on \code{Wave9Crown},
+\code{Challenge}, \code{Solution}, and \code{VerifyAxioms}, an AST-audited zero-float zero-\code{ast.Div}
+Python oracle (\code{scripts/verify\_wave9\_crown.py}) with live kernel tamper rejection
+(\code{TamperFalse} and \code{TamperSorry}), and 15-job parallel Ubuntu GitHub Actions CI.
+
+\bibliographystyle{amsplain}
+\bibliography{refs}
+
+\end{document}
